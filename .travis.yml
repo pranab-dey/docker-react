@@ -1,0 +1,20 @@
+sudo: required
+
+services:
+    - docker
+
+before_install:
+    - docker build -t pranabdey/docker-react -f Dockerfile.test .
+
+script:
+    - docker run pranabdey/docker-react npm run test -- --coverage
+
+deploy:
+    provider: elasticbeanstalk
+    region: 'us-west-2'
+    app: 'docker-react'
+    env: 'Docker-env'
+    bucket_name: 'elasticbeanstalk-us-west-2-306476627547'
+    bucket_path: 'docker-react'
+    on:
+        branch: main
